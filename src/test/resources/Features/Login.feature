@@ -1,14 +1,24 @@
-Feature:Login
+@login
+Feature: Login
 
-  Scenario Outline: Successful login to Ndosi website with valid credentials
-    Given the user is on the login page
-    And I click on the login button
-    And i enter username <username>
-    And i enter password <password>
-    Then i click on the submit button
-    Then i should be logged in successfully
+  Background:
+    Given I am on home page
+    And I click login button
+    And I enter username <username>
+    And I enter password <password>
+    When I click submit button
 
-    Examples:
-      | username | password |
-      | user1    | pass1    |
-      | user2    | pass2    |
+
+
+
+  @ValidLogin
+  Scenario: Login to Ndosi Automation Website with valid username and password
+    Then I should be logged in successfully
+
+
+
+  @InvalidLogin
+  Scenario: Login to Ndosi Automation Website with invalid username and password
+    Then I should see an error message
+
+
